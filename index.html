@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Creative portfolio Leticia</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    
+    <link rel="icon" href="img/clik.png" type="img/png" />
+  <!-- Favicon clásico -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="shortcut icon" href="/favicon.ico">
+
+<!-- Safari iOS / macOS -->
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- PWA / Android -->
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+    
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+
+            * {
+              box-sizing: border-box;
+            }
+
+            body {
+              margin: 0;
+              font-family: "Press Start 2P", monospace;
+              background-color: #e5e5e5;
+              color: #000;
+            }
+
+            .window {
+              margin: 20px auto;
+              max-width: 1200px;
+              background: white;
+              border: 4px solid #000;
+              box-shadow: 4px 4px 0 #222;
+            }
+
+            .title-bar {
+              background: #0047ab;
+              color: white;
+              padding: 10px;
+              font-size: 12px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            }
+
+            .title-bar span {
+              font-weight: bold;
+            }
+
+            .nav-bar {
+              display: grid;
+              grid-template-columns: 1fr auto 1fr;
+              align-items: center;
+              padding: 10px;
+              background: #ffffff;
+              font-size: 10px;
+              border-bottom: 2px dashed #aaa;
+              text-align: center;
+            }
+
+            .nav-bar a,
+            .nav-bar span {
+              font-size: 10px;
+              color: #000;
+              text-decoration: none;
+            }
+
+            .nav-left {
+              text-align: left;
+              padding-left: 10px;
+            }
+
+            .nav-center {
+              text-align: center;
+            }
+
+            .nav-right {
+              text-align: right;
+              padding-right: 10px;
+            }
+
+            .content {
+              display: flex;
+            }
+
+            .menu {
+              width: 250px;
+              background: #fff;
+              padding: 20px;
+              border-right: 2px solid #000;
+            }
+
+            .menu label {
+              display: block;
+              font-size: 10px;
+              margin: 10px 0;
+              color: #ff00a1;
+            }
+
+            .menu input[type="checkbox"] {
+              margin-right: 6px;
+            }
+
+            .submenu {
+              margin-left: 10px;
+              font-size: 8px;
+              display: none;
+            }
+
+            .menu a {
+              color: #0047ab;
+              text-decoration: none;
+            }
+
+            .menu a:hover {
+              text-decoration: underline;
+            }
+
+            main {
+              flex-grow: 1;
+              padding: 20px;
+              background: #f7f7f7;
+              position: relative;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            }
+
+            .image-wrapper {
+              position: relative;
+              width: 500px;
+              border: 2px solid #000;
+              box-shadow: 4px 4px #222;
+              background: #fff;
+            }
+
+            .base-img,
+            .hover-img,
+            .hover-madrid {
+              width: 100%;
+              display: block;
+            }
+
+            .hover-img,
+            .hover-madrid {
+              position: absolute;
+              top: 0;
+              left: 0;
+              opacity: 0;
+              transition: 0.3s ease;
+              pointer-events: none;
+            }
+
+            .text-overlay {
+              padding: 15px;
+              background: rgba(255, 255, 255, 0.95);
+              font-size: 8px;
+              text-align: center;
+              border-top: 2px solid #000;
+            }
+
+            .text-overlay .title {
+              font-size: 10px;
+              color: #000;
+              text-decoration: underline;
+            }
+
+            /* MODAL */
+            #musicModal {
+              display: none;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              background-color: rgba(0, 0, 0, 0.7);
+              z-index: 999;
+              justify-content: center;
+              align-items: center;
+            }
+
+            #musicModal .modal-content {
+              background: white;
+              border: 4px solid black;
+              padding: 20px;
+              width: 400px;
+              font-family: "Press Start 2P", monospace;
+              box-shadow: 4px 4px #333;
+              text-align: center;
+            }
+
+            .modal-header {
+              background: #0047ab;
+              color: white;
+              padding: 5px 10px;
+              font-size: 12px;
+              text-align: left;
+            }
+
+            .progress-bar-container {
+              height: 10px;
+              width: 100%;
+              background: #ccc;
+              border: 2px solid black;
+              margin: 10px 0;
+              position: relative;
+            }
+
+            .progress-bar {
+              height: 100%;
+              width: 0%;
+              background: #ff00a1;
+              transition: width 0.3s ease;
+            }
+
+            button {
+              font-size: 10px;
+              padding: 6px 12px;
+              background: #0047ab;
+              color: white;
+              border: none;
+              cursor: pointer;
+              margin-top: 10px;
+            }
+
+            button:hover {
+              background: #002f6c;
+            }
+
+            .hidden {
+              display: none;
+            }
+
+            /* Custom bee navigation image as the arrow */
+            .bee-nav {
+              width: 50px;
+              height: 50px;
+              background-image: url("img/clik.png"); /* Path to the bee image */
+              background-size: contain;
+              background-repeat: no-repeat;
+              cursor: pointer;
+              margin-top: 20px;
+            }
+
+            .bee-nav:hover {
+              opacity: 0.7;
+            } /* === MEDIA QUERIES === */
+
+            /* Teléfonos pequeños (hasta 480px) */
+            @media (max-width: 480px) {
+              .window {
+                max-width: 100%;
+                border-width: 2px;
+              }
+
+              .title-bar,
+              .nav-bar {
+                flex-direction: column;
+                font-size: 8px;
+                padding: 5px;
+                text-align: center;
+              }
+
+              .nav-bar {
+                grid-template-columns: 1fr;
+                gap: 5px;
+              }
+
+              .menu {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid #000;
+              }
+
+              .image-wrapper {
+                width: 100%;
+              }
+
+              main {
+                flex-direction: column;
+                padding: 10px;
+              }
+
+              .modal-content {
+                width: 90%;
+                padding: 10px;
+              }
+
+              button {
+                font-size: 8px;
+                padding: 5px 8px;
+              }
+
+              .text-overlay {
+                font-size: 6px;
+              }
+            }
+
+            /* Tablets (481px a 768px) */
+            @media (min-width: 481px) and (max-width: 768px) {
+              .window {
+                max-width: 95%;
+              }
+
+              .menu {
+                width: 200px;
+              }
+
+              .image-wrapper {
+                width: 100%;
+              }
+
+              main {
+                flex-direction: column;
+                align-items: center;
+              }
+
+              .modal-content {
+                width: 80%;
+              }
+
+              .text-overlay {
+                font-size: 7px;
+              }
+            }
+
+            /* Pantallas medianas (769px a 1439px) */
+            @media (min-width: 769px) and (max-width: 1439px) {
+              .window {
+                max-width: 90%;
+              }
+
+              .menu {
+                width: 220px;
+              }
+
+              .image-wrapper {
+                width: 90%;
+              }
+
+              .modal-content {
+                width: 60%;
+              }
+            }
+
+            /* Pantallas muy grandes (1440px en adelante) */
+            @media (min-width: 1440px) {
+              .window {
+                max-width: 1400px;
+              }
+
+              .image-wrapper {
+                width: 600px;
+              }
+
+              .modal-content {
+                width: 500px;
+              }
+
+              .text-overlay {
+                font-size: 10px;
+              }
+            }
+        .footer {
+              background: #f2f2f2;
+              color: #555;
+              text-align: center;
+              padding: 15px 10px;
+              font-size: 8px;
+              font-family: 'Press Start 2P', monospace;
+              border-top: 2px solid #000;
+            }
+
+            .footer a {
+              color: #555;
+              text-decoration: none;
+            }
+
+            .footer a:hover {
+              text-decoration: underline;
+            }
+      }
+            .footer {
+        margin-top: 20px;
+      }
+      #contacto-info {
+  display: none;
+  font-size: 2px; /* Tamaño de fuente predeterminado */
+}
+
+#contacto-info.active {
+  font-size: 1px; /* Tamaño más pequeño cuando se muestra */
+}
+
+    </style>
+    <script>
+      function toggleSubmenu() {
+        const submenu = document.getElementById("artista-submenu");
+        submenu.style.display =
+          submenu.style.display === "block" ? "none" : "block";
+      }
+
+      function toggleLeticia(checkbox) {
+        const nameSpan = document.getElementById("leticiaDisplay");
+        const nameText = document.getElementById("leticiaText");
+        const image = document.getElementById("hover-tostada");
+
+        const show = checkbox.checked;
+        nameSpan.classList.toggle("hidden", !show);
+        nameText.classList.toggle("hidden", !show);
+        image.style.opacity = show ? "1" : "0";
+      }
+
+      function toggleMadridImage(checkbox) {
+        const madridSpan = document.getElementById("madridText");
+        const madridImage = document.getElementById("hover-madrid");
+        const show = checkbox.checked;
+        madridSpan.classList.toggle("hidden", !show);
+        madridImage.style.opacity = show ? "1" : "0"; // Show image when checked
+      }
+
+      function openModal() {
+        document.getElementById("musicModal").style.display = "flex";
+        simulateProgress();
+
+        const audio = document.getElementById("latostadaAudio");
+        audio.currentTime = 0;
+        audio.play();
+      }
+
+      function closeModal() {
+        document.getElementById("musicModal").style.display = "none";
+        clearInterval(progressInterval);
+        document.getElementById("progressBar").style.width = "0%";
+
+        const audio = document.getElementById("latostadaAudio");
+        audio.pause();
+      }
+
+      let progress = 0;
+      let progressInterval;
+
+      function simulateProgress() {
+        progress = 0;
+        const progressBar = document.getElementById("progressBar");
+        progressInterval = setInterval(() => {
+          if (progress >= 100) {
+            clearInterval(progressInterval);
+          } else {
+            progress += 1;
+            progressBar.style.width = progress + "%";
+          }
+        }, 150);
+      }
+
+      // Scroll function for navigation using bee image
+      function scrollPage(direction) {
+        window.scrollBy(0, direction);
+      }
+      function toggleModa() {
+        const submenu = document.getElementById("moda-submenu");
+        submenu.style.display =
+          submenu.style.display === "block" ? "none" : "block";
+      }
+ 
+      function toggleContacto(checkbox) {
+  const info = document.getElementById("contacto-info");
+  if (checkbox.checked) {
+    info.style.display = "block";
+    info.classList.add("active"); // Añadir la clase 'active' cuando se muestra
+  } else {
+    info.style.display = "none";
+    info.classList.remove("active"); // Quitar la clase 'active' cuando se oculta
+  }
+}
+
+
+    </script>
+  </head>
+  <body>
+    <div class="window">
+      <div class="title-bar">
+        <span>Creative portfolio</span>
+        <a href="index.html" style="color: white; text-decoration: none"
+          >ʕ•ᴥ•ʔو ̑̑❀</a
+        >
+      </div>
+
+      <!-- NAV BAR CENTRADA -->
+      <div class="nav-bar">
+        <div class="nav-left">
+          <a
+            href="https://www.instagram.com/Bylettyboop"
+            >instagram.com/Bylettyboop</a
+          >
+        </div>
+        <div class="nav-center">
+          <span onclick="openModal()">   🐝  </span>
+        </div>
+        <div class="nav-right">
+          <span id="leticiaDisplay" class="hidden">Leticia</span>
+        </div>
+        
+      </div>
+
+
+      
+
+
+
+
+      <div class="content">
+        <div class="menu">
+          <label>
+            <input type="checkbox" onchange="toggleLeticia(this)" />
+            <a href="#"
+              >Mi nombre es
+              <span id="leticiaText" class="hidden">Leticia</span></a
+            >
+          </label>
+          <label>
+            <input type="checkbox" onchange="toggleMadridImage(this)" />
+            <a href="#"
+              >Soy de <span id="madridText" class="hidden">Madrid</span></a
+            >
+          </label>
+
+          <label>
+            <input type="checkbox" onclick="toggleModa()" />
+            <a href="#">Soy estilista de moda</a>
+          </label>
+
+          <div id="moda-submenu" class="submenu">
+            <label><a href="index8.html">The rage in balletcore</a></label>
+            <label><a href="index9.html">La mafia de la moda</a></label>
+          </div>
+
+    
+
+
+<div id="contacto-info" class="submenu">
+  <label>
+    Instagram:
+    <br><br>
+    <a href="https://www.instagram.com/Bylettyboop" target="_blank">@Bylettyboop<br> </a>
+  </label>
+  <label>
+    TikTok:
+    <br><br>
+    <a href="https://www.tiktok.com/@lettyboo0op" target="_blank">@lettyboo0op<br></a>
+  </label>
+ 
+  </div>
+</div>
+
+        <main>
+          <div class="image-wrapper">
+            <img
+              class="base-img"
+              src="https://cdn.glitch.global/c39fac00-2e0e-4bf4-85f4-72cf1fe13f6b/tostada.png?v=1746639696637"
+              alt="Tostada"
+            />
+            <img
+              id="hover-tostada"
+              class="hover-img"
+              src="https://cdn.glitch.global/c39fac00-2e0e-4bf4-85f4-72cf1fe13f6b/tostadanombre.png?v=1746639888300"
+              alt="Nombre"
+            />
+            <img
+              id="hover-madrid"
+              class="hover-madrid"
+              src="https://cdn.glitch.global/c39fac00-2e0e-4bf4-85f4-72cf1fe13f6b/tostadamadrid.png?v=1746639922007"
+              alt="Madrid"
+            />
+            <div class="text-overlay"></div>
+          </div>
+
+          <!-- Custom Bee navigation arrow -->
+          <div class="bee-nav" onclick="scrollPage(100)"></div>
+        </main>
+      </div>
+    </div>
+    <!-- Footer añadido -->
+    <div class="footer">
+      Contacto: Leticia Sastre Bernardos — Instagram :
+      <a href="https://www.instagram.com/Bylettyboop" target="_blank"
+        >@Bylettyboop</a
+      >
+      — Tiktok :
+      <a href="https://www.tiktok.com/@lettyboo0op" target="_blank"
+        >@lettyboo0op</a
+      >
+
+      — Email:
+      <a href="mailto:Lettyboop@opentowork.com">Lettyboop@opentowork.com</a>
+    </div>
+
+    <!-- MODAL CON AUDIO -->
+    <div id="musicModal">
+      <div class="modal-content">
+        <div class="modal-header">Canción: LA TOSTADA </div>
+        <p style="font-size: 10px; margin-top: 10px">Reproduciendo...</p>
+        <div class="progress-bar-container">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p>Teo Lucadamo</p>
+        <button onclick="closeModal()">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio
+      id="latostadaAudio"
+      src="https://cdn.glitch.global/dab1a3fe-6b9a-4acd-b819-c483889244e8/latostada.mp3?v=1746639545668"
+    ></audio>
+  </body>
+</html>

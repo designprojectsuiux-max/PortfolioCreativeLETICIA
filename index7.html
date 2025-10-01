@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Exposición de arte virtual</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background-color: #e5e5e5;
+      color: #000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .window {
+      margin: 20px auto;
+      max-width: 900px;
+      background: white;
+      border: 4px solid #000;
+      box-shadow: 4px 4px 0 #222;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title-bar {
+      background: #0047ab;
+      color: white;
+      padding: 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 2px solid #000;
+      background: #c0c0c0;
+      box-shadow: 2px 2px #222;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .scroll-box {
+      border: 2px solid #000;
+      background: #fff;
+      padding: 15px;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      overflow-y: auto;
+      box-shadow: inset 2px 2px #888;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    p {
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: justify;
+      margin: 0 0 10px 0;
+    }
+
+    strong {
+      color: #0047ab;
+    }
+
+    @media (max-width: 480px) {
+      .window {
+        max-width: 100%;
+        border-width: 2px;
+      }
+
+      .title-bar {
+        flex-direction: column;
+        font-size: 11px;
+        padding: 5px;
+        text-align: center;
+      }
+
+      main {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      button {
+        font-size: 11px;
+        padding: 5px 8px;
+      }
+
+      p {
+        font-size: 11px;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .window {
+        max-width: 95%;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1439px) {
+      .window {
+        max-width: 90%;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .window {
+        max-width: 1400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <span>Exposición de arte virtual los 7 pecados capitales</span>
+      <a href="index.html" style="color: white; text-decoration: none;">ʕ•ᴥ•ʔو ̑̑❀</a>
+    </div>
+    <main>
+      <div class="scroll-box" style="height: 600px; padding: 0;">
+        <iframe
+          src="https://www.artsteps.com/embed/6818a46552544c93a32757ae"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p style="padding: 0 15px 20px;">
+        <strong></strong>
+      </p>
+    </main>
+  </div>
+</body>
+</html>

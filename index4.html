@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nota de prensa - La mafia de la moda</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Press Start 2P", monospace;
+        background-color: #e5e5e5;
+        color: #000;
+        margin: 0;
+        padding: 0;
+      }
+
+      .window {
+        margin: 20px auto;
+        max-width: 1200px;
+        background: white;
+        border: 4px solid #000;
+        box-shadow: 4px 4px 0 #222;
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+      }
+
+      .title-bar {
+        background: #0047ab;
+        color: white;
+        padding: 10px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      main {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .scroll-box {
+        border: 2px solid #000;
+        background: #fff;
+        padding: 15px;
+        max-height: 800px;
+        overflow-y: auto;
+        box-shadow: inset 2px 2px #888;
+        scrollbar-width: auto;
+        scrollbar-color: #c0c0c0 #f0f0f0;
+      }
+
+      .scroll-box::-webkit-scrollbar {
+        width: 20px;
+      }
+
+      .scroll-box::-webkit-scrollbar-track {
+        background: #d4d0c8;
+        border-left: 2px solid #000;
+      }
+
+      .scroll-box::-webkit-scrollbar-thumb {
+        background-color: #c0c0c0;
+        border: 2px solid #000;
+        background-clip: padding-box;
+      }
+
+      .scroll-box::-webkit-scrollbar-button:single-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #c0c0c0;
+        border: 2px solid #000;
+        height: 20px;
+        font-size: 12px;
+        font-family: "Segoe UI Emoji", sans-serif;
+      }
+
+      .scroll-box::-webkit-scrollbar-button:single-button:vertical:decrement::after {
+        content: "⬆️";
+      }
+
+      .scroll-box::-webkit-scrollbar-button:single-button:vertical:increment::after {
+        content: "⬇️";
+      }
+
+      h1 {
+        font-size: 30pt;
+        margin-bottom: 1em;
+      }
+
+      .intro {
+        font-size: 20pt;
+        margin-bottom: 1em;
+      }
+
+      .highlight {
+        font-size: 14pt;
+        margin-bottom: 1em;
+      }
+
+      .normal {
+        font-size: 8pt;
+        line-height: 1.8;
+        text-align: justify;
+        margin-bottom: 1em;
+      }
+
+      .fecha {
+        font-size: 11pt;
+        font-style: italic;
+      }
+
+      /* === MEDIA QUERIES === */
+
+      /* Teléfonos verticales (hasta 480px) */
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 18pt;
+        }
+        .intro {
+          font-size: 14pt;
+        }
+        .highlight {
+          font-size: 11pt;
+        }
+        .normal {
+          font-size: 8pt;
+        }
+        .fecha {
+          font-size: 10pt;
+        }
+        .scroll-box {
+          max-height: 400px;
+          padding: 10px;
+        }
+      }
+
+      /* Tablets (481px a 768px) */
+      @media (min-width: 481px) and (max-width: 768px) {
+        h1 {
+          font-size: 22pt;
+        }
+        .intro {
+          font-size: 16pt;
+        }
+        .highlight {
+          font-size: 12pt;
+        }
+         .normal {
+          font-size: 8pt;
+        }
+         .fecha {
+          font-size: 10pt;
+        }
+        .scroll-box {
+          max-height: 600px;
+          padding: 12px;
+        }
+      }
+
+      /* Pantallas muy grandes (más de 1440px) */
+      @media (min-width: 1440px) {
+        .window {
+          max-width: 1400px;
+        }
+        .scroll-box {
+          max-height: 1000px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="window">
+      <div class="title-bar">
+        <span> La mafia de la moda </span>
+        <a href="index.html" style="color: white; text-decoration: none"
+          >ʕ•ᴥ•ʔو ̑̑❀</a
+        >
+      </div>
+
+      <main>
+        <div class="scroll-box">
+          <td></td>
+          <h1>
+            “La mafia de la moda” convierte un mesón castizo en el nuevo destino
+            de moderneo.
+          </h1>
+          <p class="intro">
+            Leticia Sastre y Lúa Damas, las nuevas estilistas pioneras.
+          </p>
+          <hr>
+          <hr style="border: 1px #000;margin: 20px 0;">
+
+         <p class="highlight">
+            Una sesión de fotos que mezcla el niñateo con lo más castizo y
+            tradicional de la capital española, que lleva el Mesón la Oreja al
+            otro lado del charco.
+          </p>
+          <p class="fecha">7 de mayo 2025.</p>
+           <td></td>
+          <p class="normal">
+            “Leticia y Lúa han sido capaces de mezclar lo más profundo de
+            España, con lo más moderno de la cultura pop y cyberpunk de
+            Malasaña”. Declara la redactora jefa de Vogue España.
+          </p>
+          <p class="normal">
+            Somos Leticia Sastre y Lúa Damas, directoras creativas y estilistas
+            situadas en Madrid y presentamos nuestro segundo proyecto de
+            estilismo “La mafia de la moda”.
+          </p>
+          <p class="normal">
+            <strong>La mafia de la moda</strong> es un proyecto que expresa cómo
+            ve la gente desde fuera la industria de la moda. La modelo principal
+            entra en el Mesón la Oreja en el barrio de San Blas, en Madrid,
+            horrorizada por donde ha entrado, ella buscaba un bar moderno que le
+            pusieran un té matcha con agua de coco, y ha acabado ante un bar en
+            el que ponen raciones de oreja y cafés en vaso de caña.
+          </p>
+          <p class="normal">
+            Después la modelo, Coco, empieza a liarla en el bar, escandalizando
+            a las actrices que hacen de señoras de bien, escoltada por sus dos
+            hombres. Esto resulta en una pelea en la que cada grupo coge a Coco
+            de las extremidades e intenta pelear por ella. El caos se va
+            desatando en el bar.
+          </p>
+          <p class="normal">
+            El bar nos dejó hacer la sesión durante 2 horas, pero al final
+            estuvimos 5, y no pusieron ningún problema. Mencionar especialmente
+            que la gente del propio bar que estaba tomando algo, lejos de
+            enfadarse, se involucraron y se interesaron por qué era la sesión y
+            por si podían incluso salir y participar en ella.
+          </p>
+          <p class="normal">
+            Esta sesión se podrá ver muy pronto en mi página web y en nuestras
+            redes sociales:
+          </p>
+          <p class="normal">
+            <strong>
+              <a href="https://www.instagram.com/bylettyboo0op" target="_blank"
+                >@bylettyboo0op</a
+              >
+            </strong>
+            y
+            <strong>
+              <a href="https://www.instagram.com/lupportfolio" target="_blank"
+                >@lupportfolio</a
+              >
+            </strong>
+
+            y en el de la fotógrafa
+            <a href="https://www.instagram.com/@vero.portraitso" target="_blank"
+              >@vero.portraits</a
+            >.
+          </p>
+          <p class="normal">
+            Nuestro sueño es que esta sesión se difunda por diferentes revistas
+            de moda, donde profesionales del sector puedan ver el potencial que
+            tenemos como jóvenes directoras creativas y estilistas.
+          </p>
+          <p class="normal">
+            Si necesitas más información, no dudes en contactarnos en nuestras
+          redes &lt;3 ❤︎
+          </p>  
+          
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Content creation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background-color: #e5e5e5;
+      color: #000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .window {
+      margin: 20px auto;
+      max-width: 900px;
+      background: white;
+      border: 4px solid #000;
+      box-shadow: 4px 4px 0 #222;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title-bar {
+      background: #0047ab;
+      color: white;
+      padding: 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .scroll-box {
+      border: 2px solid #000;
+      background: #fff;
+      padding: 15px;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      overflow-y: auto;
+      box-shadow: inset 2px 2px #888;
+    }
+
+    video {
+      width: 100%;
+      height: 400px;
+      margin: 20px 0;
+      border: 1px solid #ccc;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      object-fit: cover; /* Esto ajustará el video para que se recorte y mantenga el enfoque centrado */
+    }
+
+    /* Contenedor específico para el video 4 */
+    .video-4-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden; /* Oculta las partes del video que sobresalgan */
+      width: 100%;
+      height: 400px;
+    }
+
+    @media (max-width: 480px) {
+      .window {
+        max-width: 100%;
+        border-width: 2px;
+      }
+
+      .title-bar {
+        flex-direction: column;
+        font-size: 11px;
+        padding: 5px;
+        text-align: center;
+      }
+
+      main {
+        flex-direction: column;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <span>Content creation</span>
+      <a href="index.html" style="color: white; text-decoration: none;">ʕ•ᴥ•ʔو ̑̑❀</a>
+    </div>
+
+    <main>
+      <div class="scroll-box">
+        <!-- Video 1 -->
+        <div style="width: 100%; max-width: 800px;">
+          <iframe src="https://www.youtube.com/embed/Z6XkPsebRfw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Video 2 -->
+        <div style="width: 100%; max-width: 800px;">
+          <iframe src="https://www.youtube.com/embed/PHtX1aKi-vc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+      
+
+<!-- Video 4 (Selfie modo, vertical) -->
+<div style="width: 100%; max-width: 250px; margin: 0 auto;">
+  <video controls playsinline style="width: 250px; height: 444px; object-fit: cover; border: 2px solid #000; box-shadow: 4px 4px #222;">
+    <source src="https://cdn.glitch.me/c39fac00-2e0e-4bf4-85f4-72cf1fe13f6b/copy_E48D43E3-5ADB-432E-B738-9A75DB632A02.MOV?v=1746901519878" type="video/mp4">
+    Tu navegador no soporta el video.
+  </video>
+</div>
+
+        
+         <!-- Video 3 -->
+        <div style="width: 100%; max-width: 800px;">
+          <iframe src="https://www.youtube.com/embed/6Aqq5bNyZvQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

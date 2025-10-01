@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Salud mental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background-color: #e5e5e5;
+      color: #000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .window {
+      margin: 20px auto;
+      max-width: 900px;
+      background: white;
+      border: 4px solid #000;
+      box-shadow: 4px 4px 0 #222;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title-bar {
+      background: #0047ab;
+      color: white;
+      padding: 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 2px solid #000;
+      background: #c0c0c0;
+      box-shadow: 2px 2px #222;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .scroll-box {
+      border: 2px solid #000;
+      background: #fff;
+      padding: 15px;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      overflow-y: auto;
+      box-shadow: inset 2px 2px #888;
+    }
+
+    .tostada-dove {
+      width: 300px;
+      max-width: 100%;
+      border: 2px solid #000;
+      box-shadow: 4px 4px #222;
+      cursor: pointer;
+    }
+
+    p {
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: justify;
+      margin: 0 0 10px 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      margin: 10px 0;
+    }
+
+    video {
+      width: auto;
+      max-width: 100%;
+      height: 400px;
+      margin: 10px 0;
+    }
+
+    iframe {
+      width: 100%;
+      max-width: 1000px;
+      height: 500px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 480px) {
+      .window {
+        max-width: 100%;
+        border-width: 2px;
+      }
+
+      .title-bar {
+        flex-direction: column;
+        font-size: 11px;
+        padding: 5px;
+        text-align: center;
+      }
+
+      main {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      button {
+        font-size: 11px;
+        padding: 5px 8px;
+      }
+
+      p {
+        font-size: 11px;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .window {
+        max-width: 95%;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1439px) {
+      .window {
+        max-width: 90%;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .window {
+        max-width: 1400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <span>#Metamorfosis - Campaña de salud mental en la moda</span>
+      <a href="index.html" style="color: white; text-decoration: none;"> ʕ•ᴥ•ʔو ̑̑❀</a>
+    </div>
+
+    <main>
+      <div style="width: 100%; display: flex; justify-content: center;">
+        <img
+          id="tostadaDove"
+          src="https://cdn.glitch.global/c39fac00-2e0e-4bf4-85f4-72cf1fe13f6b/tostadaSmsinquemar.png?v=1746898032444"
+          class="tostada-dove"
+          alt="Tostada Dove"
+          onclick="mostrarContenido()"
+        />
+      </div>
+
+      <div class="scroll-box" id="contenidoDove" style="display: none;">
+        <p><strong>Título:</strong> #Metamorfosis</p>
+        <p><strong>Hashtags:</strong> #saludmental #moda #bodypositive</p>
+
+        <p><strong>Problemática:</strong></p>
+        <p>
+          La moda siempre ha contado historias sobre quiénes somos como sociedad, pero hoy también influye en cómo nos sentimos con nosotros mismos.
+          Las redes y la publicidad han hecho que vestir bien no sea solo una elección, sino a veces una presión.
+        </p>
+        <p>
+          Puede ser una forma hermosa de expresarnos, sí, pero también puede afectar a nuestra autoestima y salud mental si se convierte en una exigencia constante.
+        </p>
+        <p>
+          Tras las redes sociales, la presión sobre los cuerpos es mucho mayor. Antes te comparabas con las modelos de las revistas, pero hoy tenemos una cultura de la dieta y el fitness que va mucho más allá.
+        </p>
+
+        <p><em>Pérez, L., Gómez, M., & Ramírez, S. (2023). Moda, autoestima y salud mental: Un análisis del impacto sociocultural contemporáneo. Revista de Estudios Sociales y Culturales, 28(2), 45–58.</em></p>
+
+        <p><strong>Objetivo:</strong> Crear, a través de un QR, un video de concienciación sobre los peligros de las redes sociales en la autoestima y percepción corporal de las mujeres.</p>
+
+        <p><strong>Idea:</strong></p>
+        <p>
+          Se imprimirá un cartel con el texto “ASÍ ES COMO PUEDES CONSEGUIR EL FÍSICO DE TUS SUEÑOS FÁCIL” con un QR.
+          Al escanear, se accede a una web donde una chica relata su mala relación con su cuerpo por consumir demasiado contenido tóxico en redes.
+        </p>
+
+        <p>1. Consumo de contenido tóxico: dietas extremas, rutinas inalcanzables.</p>
+        <p>2. Restricciones extremas: ejercicio excesivo, presión.</p>
+        <p>3. Desintoxicación: la influencer cambia su enfoque, la chica también.</p>
+
+        <div style="width: 100%; max-width: 1000px;">
+          <iframe src="https://www.youtube.com/embed/0cyT5lqwBvE?si=f8P_viH_VZyyLq2R" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p><em>Fuente: Anna Engelschall (2025). how to BECOME THAT GIRL (a short film...).</em></p>
+
+        <div style="width: 100%; max-width: 1000px;">
+          <iframe src="https://www.youtube.com/embed/5dINtY1NLq0?si=wBw3l7VXOj05iHqg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p><em>Dove España (2021). “Qué hay detrás del selfie”.</em></p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let imagenFijada = false;
+
+    function cambiarImagen() {
+      if (!imagenFijada) {
+        const img = document.getElementById('tostadaDove');
+        img.src = 'https://cdn.glitch.global/c39fac00-2e0e-4bf4-85f4-72cf1fe13f6b/tostaSMpng.png?v=1746706987498';
+        imagenFijada = true;
+      }
+    }
+
+    function mostrarContenido() {
+      cambiarImagen();
+      const contenido = document.getElementById('contenidoDove');
+      contenido.style.display = 'block';
+      const tostada = document.getElementById('tostadaDove');
+      tostada.removeAttribute('onclick');
+    }
+  </script>
+</body>
+</html>
